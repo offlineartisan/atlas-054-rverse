@@ -1,10 +1,16 @@
 # atlas-054-rverse
 
-Auto reverse-reverb riser + beat-synced hit generator
+**Backwards swell** · Reverse a beat into a swelling room tail.
+
+![Atlas 054 Backwards swell CLAP editor with Rise, Focus, Impact and Blend controls](docs/screenshot.png)
+
+[More in Reverb and space](https://github.com/offlineartisan/gedk-atlas#reverb-and-space) · [Browse all 150 plugins](https://github.com/offlineartisan/gedk-atlas)
 
 ## Background
 
 Built from [SamuFL/rverse](https://github.com/SamuFL/rverse) (MIT) as a real-time stereo CLAP plugin (Audio Effect) with an embedded software-rendered Arcade Phosphor UI, ported to pure Rust DSP using [GEDK](https://github.com/offlineartisan/gedk).
+
+Upstream project description — Auto reverse-reverb riser + beat-synced hit generator
 
 ## Download (Linux & macOS CLAP)
 
