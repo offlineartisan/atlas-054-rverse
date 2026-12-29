@@ -2,13 +2,13 @@
 
 **Backwards swell** · Reverse a beat into a swelling room tail.
 
-![Atlas 054 Backwards swell CLAP editor with Rise, Focus, Impact and Blend controls](docs/screenshot.png)
+![Atlas 054 Backwards swell Mastering Rack CLAP editor with Rise, Focus, Impact and Blend controls](docs/screenshot.png)
 
 [More in Reverb and space](https://github.com/offlineartisan/gedk-atlas#reverb-and-space) · [Browse all 150 plugins](https://github.com/offlineartisan/gedk-atlas)
 
 ## Background
 
-Built from [SamuFL/rverse](https://github.com/SamuFL/rverse) (MIT) as a real-time stereo CLAP plugin (Audio Effect) with an embedded software-rendered Arcade Phosphor UI, ported to pure Rust DSP using [GEDK](https://github.com/offlineartisan/gedk).
+Built from [SamuFL/rverse](https://github.com/SamuFL/rverse) (MIT) as a real-time stereo CLAP plugin (Audio Effect) with an embedded software-rendered Mastering Rack UI, ported to pure Rust DSP using [GEDK](https://github.com/offlineartisan/gedk).
 
 Upstream project description — Auto reverse-reverb riser + beat-synced hit generator
 
@@ -19,16 +19,20 @@ Prebuilt CLAP binaries are published on the [Releases](https://github.com/offlin
 - **Linux (`x86_64`)**: `atlas-054-rverse-linux-x86_64.clap.tar.gz` — extract `atlas-054-rverse.clap` to `~/.clap/`
 - **macOS (`arm64`)**: `atlas-054-rverse-macos-arm64.clap.tar.gz` — extract `atlas-054-rverse.clap` bundle to `~/Library/Audio/Plug-Ins/CLAP/`
 
+## Editor
+
+The **Mastering Rack** panel uses GEDK’s native controls. Drag vertically to adjust a macro, hold Shift for finer changes, scroll to step, or right-click to restore its default.
+
 ## Build from Source
 
-Requires Rust (edition 2024) and [GEDK](https://github.com/offlineartisan/gedk):
+Use Rust 1.95+ and the [Atlas build kit](https://github.com/offlineartisan/gedk-atlas/tree/6544bfecb5038a3be0ee7e4e5ea670ba800785c5/build-kit) for the matching GEDK controls, DSP and fonts. From this checkout, run
 
 ```bash
-ATLAS_DEVICE_ID=54 cargo build --release --no-default-features --features clap
+git clone --depth 1 https://github.com/offlineartisan/gedk-atlas.git ../gedk-atlas
+bash ../gedk-atlas/build-kit/build.sh .
 ```
 
-On Linux, copy `target/release/libatlas_054_rverse.so` to `atlas-054-rverse.clap`.
-On macOS, package `target/release/libatlas_054_rverse.dylib` into `atlas-054-rverse.clap/Contents/MacOS/atlas-054-rverse`.
+The native CLAP file or Apple Silicon bundle is written to `dist/`. Mac builds are ad hoc signed.
 
 ## Built With
 
